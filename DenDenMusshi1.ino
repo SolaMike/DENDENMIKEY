@@ -1,16 +1,17 @@
-#include <SoftwareSerial.h>     //Library useful to create 2nd serial connection on any digital pins
+//#include <SoftwareSerial.h>     //Library useful to create 2nd serial connection on any digital pins
 #include <DFRobotDFPlayerMini.h>  //Library useful for controling the DFPlayer
 
 //Software serieal creates a connection on pins 5 and 6 which is the commuication channel between the Arduino and the DFPlayer
-SoftwareSerial mySerial(5, 6); // TX, RX
+//SoftwareSerial mySerial(5, 6); // TX, RX
+HardwareSerial mySerial(2);
 DFRobotDFPlayerMini myDFPlayer; //Creates the DFPLayer object that can send commands like play, stop, and loop
 
 //Variables for the circuit elements 
 // The number corresponds to the pin on the Arduino 
-const int EYE_LEFT = 9;
-const int EYE_RIGHT = 10;
-const int BTN_ANSWER = 2;
-const int BTN_HANGUP = 3;
+const int EYE_LEFT = 18;
+const int EYE_RIGHT = 19;
+const int BTN_ANSWER = 4;
+const int BTN_HANGUP = 5;
 
 //State tracker: nothing rings or lights upless its true
 bool isRinging = false;
@@ -25,7 +26,8 @@ void setup() {
   pinMode(BTN_ANSWER, INPUT_PULLUP);
   pinMode(BTN_HANGUP, INPUT_PULLUP);
 
-  mySerial.begin(9600); //starts the serial connection at 9600 baud (speed the Ard and DFP talk to each other)
+  //mySerial.begin(9600); //starts the serial connection at 9600 baud (speed the Ard and DFP talk to each other)
+  mySerial.begin(9600, SERIAL_8N1, 16, 17); //Tells the esp32 RX is GPIO16 and TX is GPIO17
   myDFPlayer.begin(mySerial); //tells DFP to use serial conncection
   myDFPlayer.volume(25); // volume is set on a scale from 0-30 
 }
